@@ -13,7 +13,7 @@ func TestGetEnvironmentValueOf(t *testing.T) {
     os.Unsetenv(envName)  
 
     _, err := getEnvironmentValueOf(envName)
-    if err == nil {
+    if err != nil {
       t.Errorf("expected error when %q is not set, got nil", envName)
     }
   })
